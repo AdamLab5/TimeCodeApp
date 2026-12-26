@@ -94,12 +94,29 @@ fun HomeScreen(dao: TimeCodeDao) {
 
                         Text("Début : ${session.time}")
 
-                        Button(onClick = {
-                            scope.launch {
-                                dao.update(session.copy(note = noteText))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(onClick = {
+                                scope.launch {
+                                    dao.update(session.copy(note = noteText))
+                                }
+                            }) {
+                                Text("Enregistrer")
                             }
-                        }) {
-                            Text("Enregistrer")
+
+                            Button(
+                                onClick = {
+                                    scope.launch {
+                                        dao.delete(session)
+                                    }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color.Red
+                                )
+                            ) {
+                                Text("Supprimer")
+                            }
                         }
                     }
                 }
